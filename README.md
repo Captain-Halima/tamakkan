@@ -11,6 +11,8 @@ The course repo for Tamakkan Cohort 1 (Tanmia 360). The trainer shares each day'
 | `templates/` | Templates you copy into your folder |
 | `skills/submit/` | The Claude Code skill that submits your work |
 
+Before Day 1: [setup guide (PDF)](day-01/setup/setup-guide.pdf). About 30 minutes.
+
 Slop check pages: https://mosabsomaer.github.io/tamakkan/
 
 ## How to submit
