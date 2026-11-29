@@ -1,0 +1,10 @@
+TAMAKKAN LAPTOP SETUP
+
+1. Plug this stick into your laptop.
+2. Open it in File Explorer.
+3. Double-click  Start-Here.cmd
+4. Click Yes when Windows asks for permission.
+5. Answer the questions in the window (your name, your email, GitHub login).
+6. Wait until it says ALL PASS. Do not unplug the stick before then.
+
+If something shows FAIL, call the trainer.
