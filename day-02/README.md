@@ -1,0 +1,46 @@
+# Day 2: Your stack at work: review and portfolio references
+
+Brain Thought, Diligence. It opens with the 4Ds, the four jobs that stay with the developer when AI writes the code: Description (tell the AI clearly what you need), Delegation (decide what the AI builds and what stays with you), Discernment (judge what comes back before you use it) and Diligence (own the result, whoever wrote it). One D per day through Day 5. Today's D: your name is on it, whoever wrote it. The hero from Day 1 looks finished until someone checks it, so review it before anyone else does. If it breaks for the client's visitors, it is your bug, not the agent's. Two real 2026 incidents (a Railway engineer's agent probing another developer's servers, and an OpenAI test agent breaking into Hugging Face) show that "my agent did it" is not an excuse.
+
+**Problem:** the one-prompt hero from Day 1 looks finished until someone checks it, and the portfolio has no direction beyond what the agent defaults to.
+
+**Targets**
+
+- I can review my own work with my stack before anyone else sees it. This means that the obvious problems never reach the client.
+- I can say what makes a portfolio work for a client. This means that I build mine from references, not from what the agent defaults to.
+- I can own what the agent wrote and decide which review findings to act on. This means that my name is safe on the result.
+
+**Cycle 1: Review the hero with your stack**
+
+I do covers subagents: what they are, what each one costs in context and tokens, and when one is worth it. Parallel review panels burn a Pro plan's limit in minutes, so the course does not use them; one session with a good skill reviews a page well.
+
+| Exercise | Done when |
+|---|---|
+| 1. Review your Day 1 hero with your stack: your instruction file, your skill and the lint hook. Ask for one report of what is wrong and why | A report with at least five findings, each with a reason |
+| 2. Rebuild the hero with your stack and the report, and put it beside the Day 1 version | Both versions committed; three differences named in the pull request |
+| Stretch: a "new case study" skill that reads a repo and drafts a case study in markdown (pointed at the content schema on Day 5) | A draft from one of your own repos |
+
+**Cycle 2: Portfolio review**
+
+The trainer walks the gallery of example portfolios.
+
+| Exercise | Done when |
+|---|---|
+| 1. Pick three reference portfolios and write what makes each work for a client | Three references with a reason each |
+| 2. Write the three things your portfolio must prove to a client into your instruction file, so every later session knows them | A new session names them when asked about the portfolio |
+| Stretch: run the same review on one reference portfolio; compare its report with your own notes | One finding you missed, or one it got wrong |
+
+**Cycle 3: The rest of Claude Code**
+
+| Exercise | Done when |
+|---|---|
+| 1. Tour of Claude Code's other capabilities: rewind, background tasks, headless runs; pick one and add it to your workflow | One capability in daily use, written in your instruction file |
+| Stretch: a hook that blocks the agent from reading files outside the project folder | The read is refused |
+
+**AI in the workflow:** the stack reviews the trainee's work first; the trainee decides which findings to act on.
+
+**Ship it:** the workflow demo: the trainee's stack (instruction file, skill, hook) doing real work on their hero, with the Day 1 and Day 2 versions side by side.
+
+**Slop check:** [today's page](https://mosabsomaer.github.io/tamakkan/day-02/slop-check/). The answers are published here before the next session.
+
+**Submit:** put your work in `day-02/<activity>/<your-github-username>/` and open a pull request. In Claude Code, ask: "submit my day 2 work".

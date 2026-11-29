@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salem Bennour · Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", system-ui, sans-serif; color: #1c1d21; background: #fff; line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header { border-bottom: 1px solid #eceef2; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { font-weight: 800; letter-spacing: -0.02em; }
+    nav a { margin-left: 28px; text-decoration: none; font-size: 15px; color: #4b4f5c; }
+    nav a:hover { color: #1c1d21; }
+
+    .hero { background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 45%, #2563eb 100%); color: #fff; padding: 112px 0 120px; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.14); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,0.7); } 70% { box-shadow: 0 0 0 10px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
+    .hero h1 { font-size: 64px; line-height: 1.08; letter-spacing: -0.03em; margin: 24px 0 20px; max-width: 820px; font-weight: 800; }
+    .hero p { font-size: 19px; max-width: 620px; opacity: 0.9; margin: 0 0 36px; }
+    .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+    .btn-light { background: #fff; color: #3b2fc9; }
+    .btn-ghost { border: 1px solid rgba(255,255,255,0.5); color: #fff; margin-left: 12px; }
+
+    section { padding: 96px 0; }
+    h2 { font-size: 36px; letter-spacing: -0.02em; margin: 0 0 12px; }
+    .lead { color: #5b6070; max-width: 600px; margin: 0 0 48px; }
+
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .service { border: 1px solid #eceef2; border-radius: 16px; padding: 28px; }
+    .icon { width: 48px; height: 48px; border-radius: 12px; background: #ede9fe; color: #6d28d9; display: grid; place-items: center; margin-bottom: 20px; }
+    .service h3 { margin: 0 0 8px; font-size: 19px; }
+    .service p { margin: 0; color: #5b6070; font-size: 15px; }
+
+    .projects { background: #f7f8fa; }
+    .project { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; margin-bottom: 72px; }
+    .project:last-child { margin-bottom: 0; }
+    .shot { aspect-ratio: 16 / 10; border-radius: 12px; background: #dfe3ea; border: 1px solid #d3d8e0; display: flex; align-items: flex-end; padding: 16px; font-size: 13px; color: #5b6070; }
+    .project h3 { font-size: 24px; margin: 0 0 6px; }
+    .meta { font-size: 14px; color: #6b7080; margin: 0 0 16px; }
+    .project p { margin: 0 0 16px; color: #3d414d; }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .stack li { font-size: 13px; padding: 4px 10px; border-radius: 6px; background: #fff; border: 1px solid #dfe3ea; }
+
+    .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .quote { border-left: 4px solid #6d28d9; border-radius: 0 12px 12px 0; background: #faf9ff; padding: 28px 32px; }
+    .quote p { margin: 0 0 16px; font-size: 17px; }
+    .quote cite { font-style: normal; font-size: 14px; color: #5b6070; }
+
+    .contact { border-top: 1px solid #eceef2; }
+    .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    form { display: grid; gap: 16px; }
+    label { font-size: 14px; font-weight: 500; display: grid; gap: 6px; }
+    input, textarea { font: inherit; padding: 12px 14px; border: 1px solid #d3d8e0; border-radius: 8px; }
+    textarea { min-height: 120px; resize: vertical; }
+    button { font: inherit; font-weight: 600; padding: 14px; border: 0; border-radius: 10px; background: #1c1d21; color: #fff; cursor: pointer; }
+
+    footer { padding: 32px 0; font-size: 14px; color: #6b7080; border-top: 1px solid #eceef2; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="logo">Salem Bennour</span>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <span class="chip"><span class="dot"></span>Available for freelance</span>
+        <h1>I build cutting-edge web experiences that empower businesses to scale</h1>
+        <p>Full-stack developer in Benghazi. I turn ideas into seamless, next-generation products with world-class code and pixel-perfect design.</p>
+        <a class="btn btn-light" href="#work">View my work</a>
+        <a class="btn btn-ghost" href="#contact">Let's talk</a>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <h2>What I do</h2>
+        <p class="lead">Small and medium projects for local businesses and NGOs, from first sketch to live site.</p>
+        <div class="services">
+          <article class="service">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+            </div>
+            <h3>Websites</h3>
+            <p>Fast, responsive sites for shops, clinics and organisations, in Arabic and English.</p>
+          </article>
+          <article class="service">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            </div>
+            <h3>Web apps</h3>
+            <p>Booking, registration and inventory systems with a database and an admin view.</p>
+          </article>
+          <article class="service">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+            </div>
+            <h3>Fixes and upkeep</h3>
+            <p>Bug fixing, speed work and updates on sites someone else built.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="projects">
+      <div class="wrap">
+        <h2>Selected work</h2>
+        <p class="lead">Three projects from the last year. Each one is live and still in use.</p>
+
+        <div class="project">
+          <div class="shot">Screenshot: clinic booking page</div>
+          <div>
+            <h3>Al Hayat Clinic booking</h3>
+            <p class="meta">Client project · 2026 · 6 weeks</p>
+            <p>Patients book a slot online instead of calling. Front desk sees the day's list on one screen. Phone bookings dropped by about half in the first month.</p>
+            <ul class="stack"><li>Next.js</li><li>PostgreSQL</li><li>Tailwind</li></ul>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="shot">Screenshot: volunteer sign-up form</div>
+          <div>
+            <h3>Volunteer sign-up for a youth NGO</h3>
+            <p class="meta">Volunteer project · 2025 · 3 weeks</p>
+            <p>Replaced a shared spreadsheet with a form and a filtered list. Coordinators export the week's volunteers in one click.</p>
+            <ul class="stack"><li>React</li><li>Hono</li><li>SQLite</li></ul>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="shot">Screenshot: menu page on a phone</div>
+          <div>
+            <h3>Digital menu for a café</h3>
+            <p class="meta">Personal project · 2025 · 1 week</p>
+            <p>A QR menu the owner edits from a phone. Prices update without reprinting.</p>
+            <ul class="stack"><li>Next.js</li><li>JSON content</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What clients say</h2>
+        <p class="lead">Short notes from people I have worked with.</p>
+        <div class="quotes">
+          <div class="quote">
+            <p>Salem explained every step and finished a week early. The booking page has not gone down once.</p>
+            <cite>Dr. Huda Elmabrouk, Al Hayat Clinic</cite>
+          </div>
+          <div class="quote">
+            <p>We stopped losing volunteer details in the spreadsheet. Simple tool, does exactly what we needed.</p>
+            <cite>Ahmed Zuway, youth NGO coordinator</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div>
+          <h2>Start a project</h2>
+          <p class="lead">Tell me what you need and your rough budget. I reply within one working day.</p>
+        </div>
+        <form>
+          <label>Name <input name="name" autocomplete="name" /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" /></label>
+          <label>What do you need? <textarea name="message"></textarea></label>
+          <button type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Salem Bennour · Benghazi, Libya</div>
+  </footer>
+</body>
+</html>

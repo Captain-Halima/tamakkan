@@ -19,7 +19,7 @@ No Brain Thought. Trainees leave with working tools and their own AI stack: an i
 | The editor's command (`code`, or the trainee's own editor) | The editor opens from the terminal |
 | `cloudflared --version`, and a first pull request to the course repo | The pull request shows on GitHub |
 
-**The one-prompt challenge:** before any stack exists, each trainee asks the agent, in a single prompt, for the hero section of their portfolio and commits it. This is the baseline. On Day 2 the same hero is reviewed and rebuilt with the stack, so trainees see what their own setup changed. The prompt is in the course repo at `day-01/one-prompt/README.md`, with a QR on the slide.
+**The one-prompt challenge:** before any stack exists, each trainee asks the agent, in a single prompt, for the hero section of their portfolio and commits it. This is the baseline. On Day 2 the same hero is reviewed and rebuilt with the stack, so trainees see what their own setup changed. No prompt is given: each trainee writes their own. The rules are in the course repo at `day-01/one-prompt/README.md`.
 
 **Targets**
 
@@ -29,6 +29,8 @@ No Brain Thought. Trainees leave with working tools and their own AI stack: an i
 
 **Stack tour (I do).** The trainer opens three public stacks on screen: Garry Tan's gstack, poteto's pstack (from Cursor) and Matt Pocock's skills. For each, the room reads a few of its skills, plugins and hooks and names the idea behind them: a grilling interview before building, roles that review a plan, a test-first loop, a guard that blocks a destructive command. The rule for the course: never install a stack as it is. Study it, take the idea, and build your own version that fits how you work. gstack's own published test makes the point: on 100 everyday GitHub tasks the agent fixed 58 with gstack installed and 61 without it. A stack gives you a way of working, not a smarter agent, and every extra instruction is context the agent has to carry.
 
+**Loops: the agent checks its own work (I do).** A stack sets up the agent; a loop is how it checks its own work before it says done. The ideas come from Lauren Tan (poteto) and Matt Pocock, redrawn as our own diagrams. In order: what a loop is (act, check, fix, until the checks pass); low trust, where you find the bugs, against high trust, where the agent checks itself; the three checks an agent can run alone (types, tests, a browser); test first to keep steps small; a passing test that proves nothing, and the question that catches it ("what change would make this fail?"); runtime proof, where the agent drives the real app and attaches a screenshot; where trust should live (a rule in code or lint is enforced, a rule in CLAUDE.md is a request), and turning each repeated correction into a lint rule. It closes on triage, from Matt Pocock's triage skill: the agent first checks each open task (can it reproduce it, is it already built, was it refused before), then gives it one state: needs info, won't fix, ready for human (it needs judgment, a design decision, outside access or manual testing) or ready for agent (fully specified, with a brief). The agent takes only ready-for-agent tasks: it works test first, reviews its own code and commits; the human still QAs and reviews the result.
+
 **Build your stack (you do)**
 
 | Exercise | Done when |
@@ -37,6 +39,7 @@ No Brain Thought. Trainees leave with working tools and their own AI stack: an i
 | 2. Pick one idea from the tour, or the instruction you type most in your own work, and build it as your own skill with its steps and checks | A new session uses it on request without extra explanation |
 | 3. A hook that stops the agent from committing to `main`, and one that runs the linter after every edit and reports problems back to the agent | The commit is refused; a lint error is fixed without you asking |
 | Stretch: package your skill and hooks as a plugin and install it from your fork | A fresh session on another folder has them |
+| Stretch: write a triage step into your instructions or a skill, following Matt Pocock's triage: check each task, then give it one state (needs info, won't fix, ready for human, ready for agent) | Three tasks from your own list each get one state, with a reason |
 
 Done when every trainee passes the six checks, has a one-prompt hero committed, and has an instruction file, permission rules, a skill and a hook working.
 
