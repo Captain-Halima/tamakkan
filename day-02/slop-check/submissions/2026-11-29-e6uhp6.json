@@ -1,0 +1,119 @@
+{
+ "t": 1795963449570,
+ "vw": 1600,
+ "score": "14/14",
+ "pins": [
+  {
+   "path": "main:2>div:1",
+   "fx": 0.317870301105679,
+   "fy": 0.0935570094011448,
+   "label": "Purple to blue gradient",
+   "rule": "ai-color-palette",
+   "ok": true
+  },
+  {
+   "path": "main:2>div:1>div:1>p:3",
+   "fx": 0.6543010711669922,
+   "fy": 0.45716226313083613,
+   "label": "Buzzwords: cutting-edge, empower",
+   "rule": "marketing-buzzword",
+   "ok": true
+  },
+  {
+   "path": "main:2>section:4>div:1>div:3>div:1",
+   "fx": 0.7810846510387602,
+   "fy": 0.8191489361702128,
+   "label": "Thick coloured left border on cards",
+   "rule": "side-tab",
+   "ok": true
+  },
+  {
+   "path": "header:1>div:1>span:1",
+   "fx": 0.29902060114826073,
+   "fy": 0.22665313884141433,
+   "label": "Looks fine",
+   "rule": null,
+   "ok": true
+  },
+  {
+   "path": "header:1>div:1>nav:2>a:2",
+   "fx": 0.5903116649662041,
+   "fy": 0.8956845964704241,
+   "label": "Looks fine",
+   "rule": null,
+   "ok": true
+  },
+  {
+   "path": "main:2>section:3>div:1>p:2",
+   "fx": 0.26764322916666666,
+   "fy": 0.4130221784507615,
+   "label": "Looks fine",
+   "rule": null,
+   "ok": true
+  },
+  {
+   "path": "main:2>section:3>div:1>div:5>div:1",
+   "fx": 0.9032967032967033,
+   "fy": 0.47668560771667867,
+   "label": "Looks fine",
+   "rule": null,
+   "ok": true
+  },
+  {
+   "path": "main:2>section:3>div:1>div:4>div:1",
+   "fx": 0.8625539977264115,
+   "fy": 0.6410913860742783,
+   "label": "Looks fine",
+   "rule": null,
+   "ok": true
+  },
+  {
+   "path": "main:2>section:3>div:1>div:4>div:2>h3:1",
+   "fx": 0.2927169075967734,
+   "fy": 0.9807330301219199,
+   "label": "Looks fine",
+   "rule": null,
+   "ok": true
+  },
+  {
+   "path": "main:2>section:4>div:1",
+   "fx": 0.10609568843135127,
+   "fy": 0.19369902038290088,
+   "label": "Looks fine",
+   "rule": null,
+   "ok": true
+  },
+  {
+   "path": "main:2>section:5>div:1>div:1>p:2",
+   "fx": 0.4350972715245618,
+   "fy": 0.8300612775613793,
+   "label": "Looks fine",
+   "rule": null,
+   "ok": true
+  },
+  {
+   "path": "main:2>section:5>div:1>form:2",
+   "fx": 0.34005712339044514,
+   "fy": 0.434678044996121,
+   "label": "Looks fine",
+   "rule": null,
+   "ok": true
+  },
+  {
+   "path": "main:2>section:2>div:1>div:3>article:3>div:1>svg:1",
+   "fx": 0.9442273534635879,
+   "fy": 0.7209008658969804,
+   "label": "Icon tile above each card heading",
+   "rule": "icon-tile-stack",
+   "ok": true
+  },
+  {
+   "path": "main:2>section:2>div:1>div:3>article:2>div:1",
+   "fx": 0.5576777289531827,
+   "fy": 0.1843735261151531,
+   "label": "Icon tile above each card heading",
+   "rule": "icon-tile-stack",
+   "ok": true
+  }
+ ]
+}
