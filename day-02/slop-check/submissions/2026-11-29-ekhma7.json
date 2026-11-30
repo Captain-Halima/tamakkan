@@ -1,0 +1,63 @@
+{
+ "t": 1795988576687,
+ "vw": 1536,
+ "score": "7/7",
+ "pins": [
+  {
+   "path": "main:2>div:1>div:1>span:1",
+   "fx": 0.3369269152432305,
+   "fy": 0.42307681491859594,
+   "label": "Small pill label above the headline",
+   "rule": "hero-eyebrow-chip",
+   "ok": true
+  },
+  {
+   "path": "main:2>div:1>div:1",
+   "fx": 0.9987036952265986,
+   "fy": 0.005062847089931297,
+   "label": "Purple to blue gradient",
+   "rule": "ai-color-palette",
+   "ok": true
+  },
+  {
+   "path": "main:2>section:2>div:1>div:3>article:2>div:1>svg:1",
+   "fx": 0.9454539905894886,
+   "fy": 0.5028409090909091,
+   "label": "Icon tile above each card heading",
+   "rule": "icon-tile-stack",
+   "ok": true
+  },
+  {
+   "path": "main:2>div:1>div:1>h1:2",
+   "fx": 0.21170730590820314,
+   "fy": 0.1929221594441183,
+   "label": "Buzzwords: cutting-edge, empower",
+   "rule": "marketing-buzzword",
+   "ok": true
+  },
+  {
+   "path": "main:2>div:1>div:1>p:3",
+   "fx": 0.29612901749149445,
+   "fy": 0.3233964860238086,
+   "label": "Buzzwords: cutting-edge, empower",
+   "rule": "marketing-buzzword",
+   "ok": true
+  },
+  {
+   "path": "main:2>section:4>div:1>div:3>div:2>cite:2",
+   "fx": 0.18272708131760065,
+   "fy": 0.39583294306485245,
+   "label": "Thick coloured left border on cards",
+   "rule": "side-tab",
+   "ok": true
+  },
+  {
+   "path": "main:2>section:2>div:1>div:3>article:3>div:1>svg:1",
+   "fx": 0.6727267178622159,
+   "fy": 0.59375,
+   "label": "Icon tile above each card heading",
+   "rule": "icon-tile-stack",
+   "ok": true
+  }
+ ]
+}
