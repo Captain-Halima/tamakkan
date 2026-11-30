@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Omar Elfitouri · Full-stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Space Grotesk", system-ui, sans-serif; background: #0b0d12; color: #e6e8ee; line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+    .logo { font-weight: 700; }
+    nav a { margin-left: 26px; text-decoration: none; color: #b4b9c7; font-size: 15px; }
+
+    .hero { position: relative; padding: 120px 0 110px; overflow: hidden;
+      background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 40px 40px; }
+    .hero::before { content: ""; position: absolute; inset: -20% 10% auto; height: 520px;
+      background: radial-gradient(circle at center, rgba(34,211,238,0.35), transparent 65%); pointer-events: none; }
+    .hero .wrap { position: relative; }
+    .hello { font-family: ui-monospace, monospace; color: #9aa3b5; font-size: 16px; margin: 0 0 18px; }
+    .caret { display: inline-block; width: 10px; height: 1.1em; background: #22d3ee; vertical-align: text-bottom; margin-left: 4px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    h1 { font-size: 56px; line-height: 1.1; margin: 0 0 22px; max-width: 760px; }
+    .grad { background: linear-gradient(90deg, #22d3ee, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { font-size: 18px; color: #b4b9c7; max-width: 580px; margin: 0 0 34px; }
+    .btn { display: inline-block; padding: 13px 24px; border-radius: 10px; font-weight: 600; text-decoration: none; background: #22d3ee; color: #061017; box-shadow: 0 0 24px rgba(34,211,238,0.6); }
+
+    .marquee { border-block: 1px solid #1d2230; overflow: hidden; padding: 18px 0; }
+    .track { display: flex; gap: 56px; width: max-content; animation: scroll 22s linear infinite; color: #8b93a6; font-size: 15px; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    section { padding: 88px 0; }
+    h2 { font-size: 32px; margin: 0 0 12px; }
+    .lead { color: #a3aabb; max-width: 560px; margin: 0 0 40px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card { background: #12151d; border: 1px solid #1d2230; border-radius: 14px; padding: 28px; }
+    .card h3 { margin: 0 0 6px; font-size: 20px; }
+    .card .meta { color: #8b93a6; font-size: 14px; margin: 0 0 12px; }
+    .card p { margin: 0; color: #c3c8d4; }
+
+    .contact { text-align: center; }
+    .contact p { color: #a3aabb; margin: 0 auto 28px; max-width: 520px; }
+    footer { padding: 28px 0; color: #8b93a6; font-size: 14px; border-top: 1px solid #1d2230; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="logo">omar.dev</span>
+      <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <p class="hello">$ whoami<span class="caret"></span></p>
+        <h1>I write code that ships <span class="grad">fast and stays fast</span></h1>
+        <p>Full-stack developer in Tripoli. I build web apps for clinics, schools and small shops, and I keep them running after launch.</p>
+        <a class="btn" href="#work">See my projects</a>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>TypeScript</span><span>React</span><span>Next.js</span><span>Node</span><span>PostgreSQL</span><span>Docker</span><span>Tailwind</span><span>Git</span>
+        <span>TypeScript</span><span>React</span><span>Next.js</span><span>Node</span><span>PostgreSQL</span><span>Docker</span><span>Tailwind</span><span>Git</span>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <p class="lead">Work from the last two years, all in production.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>School fees portal</h3>
+            <p class="meta">Client · 2026</p>
+            <p>Parents see what they owe and upload a bank receipt. The school confirms in one click instead of matching paper slips.</p>
+          </article>
+          <article class="card">
+            <h3>Pharmacy stock tracker</h3>
+            <p class="meta">Client · 2025</p>
+            <p>Warns the owner before a medicine runs out or expires. Replaced a notebook kept behind the counter.</p>
+          </article>
+          <article class="card">
+            <h3>Football league tables</h3>
+            <p class="meta">Personal · 2025</p>
+            <p>Results for a local youth league, entered by referees from a phone after each match.</p>
+          </article>
+          <article class="card">
+            <h3>Wedding hall bookings</h3>
+            <p class="meta">Client · 2024</p>
+            <p>A calendar of free dates with a deposit request. Double bookings stopped.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <h2>About</h2>
+        <p class="lead">I studied computer science at the University of Tripoli and have freelanced since 2023. I prefer small clients where I can talk to the person who uses the system every day.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Have a project?</h2>
+        <p>Send me a short description and your timeline. I answer within two working days.</p>
+        <a class="btn" href="mailto:hello@example.com">Email me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 Omar Elfitouri · Tripoli</div></footer>
+<script src="zones.js"></script>
+<script src="pins.js"></script>
+</body>
+</html>
