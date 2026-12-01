@@ -1,0 +1,247 @@
+/* ===================== HERO v2 =====================
+   Loaded only by hero-v2.html, after style.css.
+
+   Contrast rule for this section (WCAG 2.1 AA):
+   - Background is blue #1E7BA6.
+   - Cream text on it is 4.39:1, which passes only for LARGE text
+     (24px or more, or 18.7px or more and bold). So every piece of text
+     in this hero is at least 24px, or at least 19.2px (1.2rem) and bold.
+   - Yellow text on it is 2.92:1, which fails at every size. So yellow is
+     used only as the button background, behind dark text (about 10:1).
+*/
+
+.hero2 {
+  background: var(--blue);
+  color: var(--cream);
+  padding: 72px 0 64px;
+  overflow: hidden;   /* tilted notes never cause sideways scrolling */
+}
+
+/* Two columns: text on the left, photo on the right */
+.hero2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* ----- Title: PORT / FOLIO ----- */
+.hero2-title {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  line-height: 1;
+}
+
+.hero2-title .title-line {
+  display: block;   /* one word per line */
+}
+
+/* The bigger "O": text-stroke adds an outline so it looks bolder */
+.hero2-title .big-o {
+  font-size: 1.4em;
+  -webkit-text-stroke: 3px var(--cream);
+  line-height: 0.75;   /* keeps the big letter from pushing the lines apart */
+}
+
+/* ----- Roles line ----- */
+.hero2-roles {
+  margin-top: 18px;
+  font-size: 1.2rem;     /* 19.2px bold = large text */
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hero2-roles span {
+  white-space: nowrap;   /* "WEB DEVELOPER" always stays on one line */
+}
+
+/* ----- Stats: three equal columns ----- */
+.hero2-stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 12px 40px;
+  list-style: none;
+  margin: 32px 0;
+}
+
+.hero2-stats strong {
+  display: block;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 2.8rem;     /* 44.8px */
+  line-height: 1;
+}
+
+.hero2-stats span {
+  font-size: 1.2rem;     /* 19.2px bold = large text */
+  font-weight: 700;
+}
+
+/* ----- Buttons ----- */
+.hero2-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero2-buttons .btn {
+  font-size: 1.2rem;     /* bold 19.2px, so the outline button's cream text passes */
+}
+
+/* ----- Right column: photo + notes ----- */
+.hero2-art {
+  position: relative;    /* notes and arrows are placed relative to this box */
+  padding: 120px 0 100px;
+}
+
+/* Round photo with a cream ring: padding makes the gap, border makes the ring */
+.hero2-photo {
+  display: block;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto;
+  padding: 8px;
+  border: 4px solid var(--cream);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 62% 35%;   /* keeps the face in the middle of the circle */
+}
+
+/* Handwritten notes */
+.hero2-note {
+  position: absolute;
+  font-family: var(--font-hand);
+  font-size: 1.6rem;     /* 25.6px = large text */
+  line-height: 1.1;
+}
+
+.note-hi {
+  top: 16px;
+  right: 0;
+  transform: rotate(5deg);
+}
+
+.note-end {
+  top: 0;
+  left: 0;
+  max-width: 200px;
+  transform: rotate(-6deg);
+}
+
+.note-scroll {
+  bottom: 0;
+  left: 0;
+  transform: rotate(-3deg);
+}
+
+/* Arrows: one drawing, flipped with scale() to point at the photo */
+.hero2-arrow {
+  position: absolute;
+  width: 80px;
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrow-hi {
+  top: 56px;
+  right: 56px;
+  transform: scaleX(-1);   /* flipped left-right: points down-left */
+}
+
+.arrow-end {
+  top: 100px;
+  left: 36px;              /* not flipped: points down-right */
+}
+
+.arrow-scroll {
+  bottom: 40px;
+  left: 44px;
+  transform: scaleY(-1);   /* flipped top-bottom: points up-right */
+}
+
+/* ===================== Mobile (under 760px) =====================
+   Everything stacks in one column. The notes stop floating and become
+   normal grid items around the photo, so nothing can stick out sideways. */
+@media (max-width: 760px) {
+  .hero2 {
+    padding: 48px 0 56px;
+  }
+
+  .hero2-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero2-roles {
+    letter-spacing: 0.04em;
+  }
+
+  /* Stats: equal columns that fill the width */
+  .hero2-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .hero2-stats strong {
+    font-size: 2.2rem;
+  }
+
+  /* Buttons: same width, one per line */
+  .hero2-buttons .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  /* Notes and arrows in a grid:
+       [note 2] [note 1]
+       [arrow ] [arrow ]
+       [    photo      ]
+       [    arrow      ]
+       [    note 3     ]  */
+  .hero2-art {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "end    hi"
+      "a-end  a-hi"
+      "photo  photo"
+      "a-scr  a-scr"
+      "scroll scroll";
+    align-items: end;
+    row-gap: 4px;
+    padding: 0;
+  }
+
+  .hero2-note,
+  .hero2-arrow {
+    position: static;   /* back to normal flow */
+  }
+
+  .hero2-note {
+    font-size: 1.5rem;  /* 24px = still large text */
+  }
+
+  .note-end    { grid-area: end;    max-width: none; }
+  .note-hi     { grid-area: hi;     text-align: right; }
+  .note-scroll { grid-area: scroll; text-align: center; }
+
+  .hero2-photo { grid-area: photo; width: 220px; height: 220px; }
+
+  .hero2-arrow {
+    width: 60px;
+  }
+
+  .arrow-end    { grid-area: a-end;  justify-self: center; }
+  .arrow-hi     { grid-area: a-hi;   justify-self: center; }
+  .arrow-scroll {
+    grid-area: a-scr;
+    justify-self: center;
+    /* transforms run right to left: flip first (points up-right), then turn so it points up */
+    transform: rotate(-60deg) scaleY(-1);
+  }
+}

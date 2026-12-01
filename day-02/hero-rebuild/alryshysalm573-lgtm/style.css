@@ -1,0 +1,523 @@
+/* ===================== الألوان والخطوط =====================
+   غيّر الألوان من هنا وبتتغير في الموقع كله */
+:root {
+  --blue: #1E7BA6;
+  --blue-dark: #155D7F;
+  --cream: #FBF6EA;
+  --cream-dark: #F3EAD3;
+  --yellow: #F5C542;
+  --ink: #1F2A33;
+  --ink-soft: #4B5A66;
+
+  --font-hand: "Caveat Brush", cursive;
+  --font-text: "DM Sans", Arial, sans-serif;
+}
+
+/* ===================== أساسيات ===================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: 80px;   /* عشان الشريط العلوي ما يغطي عنوان القسم */
+}
+
+/* التمرير الناعم بس للي ما فعّلوا "تقليل الحركة" في أجهزتهم */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+img {
+  max-width: 100%;
+  height: auto;   /* عشان الصورة ما تنمط لما نحط لها width و height */
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+h2 {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 3rem;
+  margin-bottom: 24px;
+}
+
+.h2-small {
+  font-size: 2.2rem;
+  margin-top: 56px;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.section {
+  padding: 90px 0;
+}
+
+.section-blue {
+  background: var(--blue-dark);   /* أغمق عشان النص الأصفر والكريمي يكون واضح */
+  color: var(--cream);
+}
+
+.section-cream-dark {
+  background: var(--cream-dark);
+}
+
+/* ===================== الشريط العلوي ===================== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 14px 20px;
+  background: var(--cream);
+  border-bottom: 2px solid var(--ink);
+}
+
+.nav-name {
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  text-decoration: none;
+}
+
+.nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.nav ul a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav ul a:hover {
+  color: var(--blue);
+}
+
+/* ===================== الواجهة ===================== */
+.hero {
+  background: var(--blue-dark);
+  color: var(--cream);
+  padding: 80px 0 60px;
+}
+
+/* العنوان الكبير PORT / FOLIO */
+.hero-title {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  line-height: 1;
+}
+
+.title-line {
+  display: block;   /* كل كلمة في سطر */
+}
+
+/* حرف O أكبر وأعرض: text-stroke يضيف حد حول الحرف فيبين أثخن */
+.big-o {
+  font-size: 1.4em;
+  -webkit-text-stroke: 3px var(--cream);
+  line-height: 0.75;   /* عشان الحرف الكبير ما يبعّد السطرين عن بعض */
+}
+
+/* نص مخفي عن العين، بس قارئ الشاشة و Google يقرونه */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* TRAINER · ENGINEER · WEB DEVELOPER بحروف كبيرة صغيرة (small caps) */
+.roles {
+  margin-top: 18px;
+  font-weight: 700;
+  font-variant-caps: all-small-caps;
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+}
+
+.hello {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  color: var(--yellow);
+  margin-bottom: 8px;
+}
+
+.hero-sub {
+  margin-top: 8px;
+  font-size: 1.05rem;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  list-style: none;
+  margin: 32px 0;
+}
+
+.stats strong {
+  display: block;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 2.8rem;
+  color: var(--yellow);
+  line-height: 1;
+}
+
+.stats span {
+  font-size: 0.95rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--cream);
+  transition: transform 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+
+.btn-outline {
+  color: var(--cream);
+}
+
+/* ===================== عني ===================== */
+.about {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.about p {
+  margin-bottom: 14px;
+  color: var(--ink-soft);
+}
+
+.about strong {
+  color: var(--ink);
+}
+
+/* إطار الصورة الكريمي مثل البولارويد */
+.photo {
+  background: #fff;
+  padding: 14px 14px 10px;
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--blue);
+  transform: rotate(-3deg);
+}
+
+.photo figcaption {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ===================== الخبرات ===================== */
+.timeline {
+  list-style: none;
+  border-left: 3px dashed var(--yellow);
+  padding-left: 28px;
+}
+
+.timeline > li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  padding-bottom: 36px;
+}
+
+.timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+.date {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--yellow);
+}
+
+.org {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.timeline ul {
+  padding-left: 20px;
+}
+
+.timeline ul li {
+  margin-bottom: 4px;
+}
+
+.certificate {
+  display: inline-block;
+  border: 2px solid var(--cream);
+  border-radius: 10px;
+  padding: 16px 24px;
+}
+
+.cert-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+/* ===================== المهارات ===================== */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.skills h3 {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 1.9rem;
+  color: var(--blue);
+  border-bottom: 3px solid var(--yellow);
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.skills ul {
+  list-style: none;
+}
+
+.skills li {
+  padding: 4px 0;
+}
+
+.skills em {
+  color: var(--ink-soft);
+}
+
+.languages {
+  margin-top: 40px;
+}
+
+/* ===================== معرض الصور ===================== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+}
+
+/* ===================== المشاريع ===================== */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.project {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.project-soon {
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+/* ===================== التواصل ===================== */
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* نرجّع المسافة تحت "You made it to the end!" */
+.contact .hello {
+  margin-bottom: 8px;
+}
+
+.contact-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.contact-links a {
+  display: inline-block;
+  padding: 12px 22px;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-links a:hover {
+  background: var(--yellow);
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ===================== زر الرجوع لفوق ===================== */
+.to-top {
+  position: fixed;          /* يظل في مكانه وانت تنزل */
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;              /* فوق الشريط العلوي (z-index: 10) */
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 4px 4px 0 var(--blue);   /* نفس ظل إطار صورتك */
+  transition: transform 0.15s;
+}
+
+.to-top:hover {
+  transform: translateY(-2px);          /* نفس حركة الأزرار */
+}
+
+.to-top svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===================== الجوال =====================
+   هذي القواعد تشتغل بس لما تكون الشاشة أصغر من 760px */
+@media (max-width: 760px) {
+  body {
+    font-size: 17px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  h2 {
+    font-size: 2.4rem;
+  }
+
+  .nav {
+    justify-content: center;
+  }
+
+  html {
+    scroll-padding-top: 110px;   /* الشريط في الجوال سطرين فهو أطول */
+  }
+
+  .nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 14px;
+    font-size: 0.95rem;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .photo {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .timeline > li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .to-top {
+    width: 44px;
+    height: 44px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  /* مسافة تحت الفوتر عشان زر الرجوع لفوق ما يغطي النص */
+  footer {
+    padding-bottom: 80px;
+  }
+}
