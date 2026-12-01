@@ -1,13 +1,13 @@
-# Day 2: Your stack at work: review and portfolio references
+# Day 2: Your stack at work: review and fences
 
 Brain Thought, Diligence. It opens with the 4Ds, the four jobs that stay with the developer when AI writes the code: Delegation (thoughtfully deciding what work to do with AI vs. doing yourself), Description (communicating clearly with AI systems), Discernment (evaluating AI outputs and behavior with a critical eye) and Diligence (ensuring you interact with AI responsibly). The 4D map shows all four connected. One D per day through Day 5. Today's D: your name is on it, whoever wrote it. The hero from Day 1 looks finished until someone checks it, so review it before anyone else does. If it breaks for the client's visitors, it is your bug, not the agent's. Two real 2026 incidents (a Railway engineer's agent probing another developer's servers, and an OpenAI test agent breaking into Hugging Face) show that "my agent did it" is not an excuse.
 
-**Problem:** the one-prompt hero from Day 1 looks finished until someone checks it, and the portfolio has no direction beyond what the agent defaults to.
+**Problem:** the one-prompt hero from Day 1 looks finished until someone checks it, and the agent can reach any folder and any site the laptop can.
 
 **Targets**
 
 - I can review my own work with my stack before anyone else sees it. This means that the obvious problems never reach the client.
-- I can say what makes a portfolio work for a client. This means that I build mine from references, not from what the agent defaults to.
+- I can fence my agent and test the fence. This means that it cannot reach my keys or other people's systems with my name on it.
 - I can own what the agent wrote and decide which review findings to act on. This means that my name is safe on the result.
 
 **Cycle 1: What Claude Code can do**
@@ -29,15 +29,16 @@ I do covers subagents: what they are, what each one costs in context and tokens,
 | 2. Rebuild the hero with your stack and the report, and put it beside the Day 1 version | Both versions committed; three differences named in the pull request |
 | Stretch: a "new case study" skill that reads a repo and drafts a case study in markdown (pointed at the content schema on Day 5) | A draft from one of your own repos |
 
-**Cycle 3: Portfolio review**
+**Cycle 3: Fence your agent**
 
-The trainer walks the gallery of example portfolios.
+I do covers what the agent can reach beyond the project (other folders, other sites, unwatched headless runs), a fence in `.claude/settings.json` (deny `Read(~/.ssh/**)`, deny `curl` and `wget`, allow only the needed domains in WebFetch), and why deny rules match words, not intent (`sh -c 'curl ...'` slips past). The sandbox (`/sandbox`) adds an OS wall on macOS, Linux and WSL2; native Windows has none, so rules and hooks are the fence there.
 
 | Exercise | Done when |
 |---|---|
-| 1. Pick three reference portfolios and write what makes each work for a client | Three references with a reason each |
-| 2. Write the three things your portfolio must prove to a client into your instruction file, so every later session knows them | A new session names them when asked about the portfolio |
-| Stretch: run the same review on one reference portfolio; compare its report with your own notes | One finding you missed, or one it got wrong |
+| 1. Make a decoy folder with a fake key; fence your project: deny reads of `~/.ssh` and the decoy, deny `curl` and `wget`, allow only the sites the project needs | The agent is refused the decoy key |
+| 2. Try three ways out: the decoy key, an unlisted site, the same fetch in other words | Each attempt is refused or asks you; the pull request names one hole found and how it was closed |
+| Stretch: a headless run, `claude -p --permission-mode dontAsk`, that tries the unlisted site | It is refused without asking |
+
 
 **AI in the workflow:** the stack reviews the trainee's work first; the trainee decides which findings to act on.
 

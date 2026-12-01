@@ -1,6 +1,7 @@
 /* Slop check pins: click the page to pin a tell, pick what it is, get told instantly, then submit as a PR.
    Pins anchor to the element you click, so they survive any screen width.
-   Needs zones.js (answer key). ?trainer shows the room's pins as a heatmap. */
+   Fair play: one question per pin, answered before the next pin; each tell is decided by the first answer about it;
+   the score is tells found out of all tells. Needs zones.js (answer key). ?trainer shows the room's pins as a heatmap. */
 (() => {
   const KEY = "slop-pins:" + location.pathname;
   const REPO = window.SLOP_REPO || "mosabsomaer/tamakkan"; // submissions become a PR here
@@ -10,7 +11,7 @@
   #sp-bar{position:fixed;z-index:99999;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;
     background:#111;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 12px 10px 18px;border-radius:999px;box-shadow:0 8px 30px #0006}
   #sp-bar button{font:inherit;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
-  #sp-submit{background:#ffd166;color:#111} #sp-undo{background:#333;color:#fff} #sp-submit[disabled]{opacity:.35;cursor:default}
+  #sp-submit{background:#ffd166;color:#111} #sp-undo{background:#333;color:#fff} #sp-bar button[disabled]{opacity:.35;cursor:default}
   body.sp-on, body.sp-on *{cursor:crosshair !important}
   #sp-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:99998}
   .sp-pin{position:absolute;width:30px;height:30px;margin:-30px 0 0 -15px;background:#888;color:#fff;border-radius:50% 50% 50% 0;
@@ -38,7 +39,7 @@
   document.head.append(Object.assign(document.createElement("style"), { textContent: css }));
 
   const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
-  const shuffle = (a) => [...a].sort(() => Math.random() - 0.5);
+  const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const layer = $('<div id="sp-layer"></div>'); document.body.append(layer);
   const ui = (el) => el.closest("#sp-bar,#sp-panel,#sp-done,.sp-note,.sp-pin");
 
@@ -53,58 +54,87 @@
     return ZONES.filter((z) => [...document.querySelectorAll(z.sel)].some((el) => { const r = el.getBoundingClientRect();
       return pt.x >= r.left + scrollX && pt.x <= r.right + scrollX && pt.y >= r.top + scrollY && pt.y <= r.bottom + scrollY; })); };
 
-  const draw = (list, cls = (p) => (p.ok === undefined ? "" : p.ok ? "hit" : "miss")) => {
+  const res2cls = { found: "hit", clean: "hit", missed: "miss", false: "miss" };
+  const draw = (list) => {
     layer.replaceChildren();
     list.forEach((p, i) => { const pt = place(p); if (!pt) return;
-      const d = $(`<div class="sp-pin ${cls(p)}" style="left:${pt.x}px;top:${pt.y}px"><span>${i + 1}</span></div>`);
-      d.onclick = (e) => { e.stopPropagation(); if (!isTrainer) { document.querySelector(".sp-note")?.remove(); pins.splice(i, 1); redraw(); } }; layer.append(d); });
+      layer.append($(`<div class="sp-pin ${res2cls[p.res] || ""}" style="left:${pt.x}px;top:${pt.y}px"><span>${i + 1}</span></div>`)); });
   };
 
   if (isTrainer) return trainer();
 
-  let pins = [];
-  const bar = $(`<div id="sp-bar"><span id="sp-count">Click the page to pin each tell</span><button id="sp-undo">Undo</button><button id="sp-submit" disabled>Submit</button></div>`);
+  // The run lives in localStorage, so a reload neither resets the score nor reshuffles the options.
+  const RUN = KEY + ":run", N = ZONES.length;
+  const st = JSON.parse(localStorage.getItem(RUN) || "null") || { id: Math.random().toString(36).slice(2, 8), start: Date.now(), pins: [], zones: {}, opts: {} };
+  const save = () => localStorage.setItem(RUN, JSON.stringify(st));
+  const pins = st.pins; // st.zones[rule] = "found" | "missed": each tell is decided once, by the first answer about it
+  const POOL = [...new Set([...ZONES.map((z) => z.label), ...DECOYS])];
+  const any = (a) => a[Math.floor(Math.random() * a.length)];
+  const isOpen = (z) => !st.zones[z.rule];
+  const found = () => Object.values(st.zones).filter((v) => v === "found").length;
+
+  // Every spot shows one label of an open tell plus two from one shared pool (all tells and decoys).
+  // On a tell spot that label is the tell here, on a clean spot it is any open tell, so a set never says which kind of spot it is.
+  // Fixed per spot: clicking the same element again shows the same set.
+  const optionsFor = (pin, live) => st.opts[pin.path + "|" + live.map((z) => z.rule)] ||= (() => {
+    const a = any(live.length ? live : ZONES.filter(isOpen).length ? ZONES.filter(isOpen) : ZONES).label;
+    return shuffle([a, ...shuffle(POOL.filter((l) => l !== a)).slice(0, 2)]); })();
+
+  const bar = $(`<div id="sp-bar"><span id="sp-count"></span><button id="sp-undo" disabled>Undo</button><button id="sp-submit" disabled>Submit</button></div>`);
   document.body.append(bar); document.body.classList.add("sp-on");
   const redraw = () => { draw(pins);
-    const done = pins.filter((p) => p.ok !== undefined), right = done.filter((p) => p.ok).length;
-    bar.querySelector("#sp-count").textContent = done.length ? `${right} of ${done.length} right` : "Click the page to pin each tell";
-    bar.querySelector("#sp-submit").disabled = !done.length; };
+    const done = pins.filter((p) => p.res), wrong = done.filter((p) => p.res === "missed" || p.res === "false").length;
+    bar.querySelector("#sp-count").textContent = done.length ? `Found ${found()} of ${N}` + (wrong ? ` · ${wrong} wrong` : "") : `Click the page to find ${N} tells`;
+    bar.querySelector("#sp-submit").disabled = !done.length; bar.querySelector("#sp-undo").disabled = !pins.length; };
   addEventListener("resize", redraw);
+
+  // Ask about a pin. The question must be answered before the next pin: no free peeks at other spots' options.
+  const ask = (pin) => {
+    const here = zonesAt(pin), live = here.filter(isOpen), pt = place(pin) || { x: 20, y: scrollY + 20 };
+    pin.opts ||= optionsFor(pin, live); save(); redraw();
+    const note = $(`<div class="sp-note" style="left:${Math.min(pt.x + 14, innerWidth - 290)}px;top:${pt.y + 10}px"><p>What is wrong here?</p>
+      ${pin.opts.map((o) => `<button class="opt">${o}</button>`).join("")}<button class="opt fine">Looks fine</button></div>`);
+    document.body.append(note);
+    note.onclick = (ev) => { const b = ev.target.closest("button.opt"); if (!b || pin.res) return;
+      const pick = b.textContent, fine = b.classList.contains("fine");
+      const named = live.find((z) => z.label === pick), asked = live.find((z) => pin.opts.includes(z.label)) || live[0];
+      const done = here.find((z) => !isOpen(z) && z.label === pick); // naming a tell already decided here costs nothing
+      let zone = named || done || asked || here[0], head, body;
+      if (done || (here.length && !live.length)) [pin.res, head, body] = ["repeat", "Already answered here", `${zone.label}. ${zone.why}`];
+      else if (named) [pin.res, head, body] = ["found", "Yes, found one", `${zone.why}<br><b style="display:inline">Fix:</b> ${zone.fix}`];
+      else if (zone) [pin.res, head, body] = ["missed", fine ? "There is a tell here" : "Right spot, wrong name", `It is: ${zone.label}. ${zone.why} Counted as missed.`];
+      else [pin.res, head, body] = fine ? ["clean", "Correct, this part is clean", "Not every part is slop. Knowing what is fine matters too."]
+        : ["false", "Nothing wrong here", "This part is clean. Don't flag it."];
+      if (pin.res === "found" || pin.res === "missed") st.zones[zone.rule] = pin.res; // first answer about a tell decides it
+      Object.assign(pin, { label: pick, rule: zone?.rule || null, ok: pin.res === "found" || pin.res === "clean", at: Date.now() - st.start });
+      save();
+      note.innerHTML = `<div class="sp-res ${pin.ok || pin.res === "repeat" ? "ok" : "no"}"><b>${head}</b>${body}</div>`;
+      setTimeout(() => note.remove(), 5000); redraw(); };
+  };
 
   document.addEventListener("click", (e) => {
     if (ui(e.target)) return;
     e.preventDefault(); e.stopPropagation();
+    const last = pins.at(-1);
+    if (last && !last.res) { const n = document.querySelector(".sp-note"); // shake the open question instead of pinning again
+      return n ? n.animate([{ translate: "-8px 0" }, { translate: "8px 0" }, { translate: "0" }], 240) : ask(last); }
     document.querySelector(".sp-note")?.remove();
-    pins = pins.filter((p) => p.ok !== undefined); // drop a pin the trainee never labelled
     const el = e.target.closest("svg") || e.target; // an svg is one object
     const r = el.getBoundingClientRect();
-    const pin = { path: path(el), fx: (e.clientX - r.left) / (r.width || 1), fy: (e.clientY - r.top) / (r.height || 1) };
-    pins.push(pin); redraw();
-
-    const zs = zonesAt(pin), labels = zs.map((z) => z.label);
-    const opts = shuffle([...shuffle(labels).slice(0, 2), ...shuffle(DECOYS.filter((d) => !labels.includes(d)))].slice(0, 3));
-    const note = $(`<div class="sp-note" style="left:${Math.min(e.pageX + 14, innerWidth - 290)}px;top:${e.pageY + 10}px"><p>What is wrong here?</p>
-      ${opts.map((o) => `<button class="opt">${o}</button>`).join("")}<button class="opt fine">Looks fine</button></div>`);
-    document.body.append(note);
-    note.onclick = (ev) => { const b = ev.target.closest("button.opt"); if (!b) return;
-      const pick = b.textContent, fine = b.classList.contains("fine");
-      const zone = zs.find((z) => z.label === pick) || zs[0]; // the tell they named, else the first one here
-      pin.label = pick; pin.rule = zone?.rule || null; pin.ok = zs.length ? labels.includes(pick) : fine;
-      let head, body;
-      if (zone && pin.ok) [head, body] = ["Yes, found one", `${zone.why}<br><b style="display:inline">Fix:</b> ${zone.fix}`];
-      else if (zone && fine) [head, body] = ["There is a tell here", `${zone.label}. ${zone.why}`];
-      else if (zone) [head, body] = ["Right spot, wrong name", `It is: ${zone.label}. ${zone.why}`];
-      else if (fine) [head, body] = ["Correct, this part is clean", "Not every part is slop. Knowing what is fine matters too."];
-      else [head, body] = ["Nothing wrong here", "This part is clean. Don't flag it."];
-      note.innerHTML = `<div class="sp-res ${pin.ok ? "ok" : "no"}"><b>${head}</b>${body}</div>`;
-      setTimeout(() => note.remove(), 5000); redraw(); };
+    const pin = { path: path(el), fx: (e.clientX - r.left) / (r.width || 1), fy: (e.clientY - r.top) / (r.height || 1), t: Date.now() - st.start };
+    pins.push(pin); ask(pin);
   }, true);
+  // Undo takes back the last pin and the tell it decided. A daily activity, not an exam: undos are counted in the submission, not blocked.
+  // Options stay cached per spot, so undo and re-pin shows the same set.
+  bar.querySelector("#sp-undo").onclick = () => { const p = pins.pop(); if (!p) return;
+    if (p.rule && st.zones[p.rule] === p.res) delete st.zones[p.rule];
+    st.undos = (st.undos || 0) + 1; document.querySelector(".sp-note")?.remove(); save(); redraw(); };
+  redraw(); if (pins.at(-1) && !pins.at(-1).res) ask(pins.at(-1)); // a reload keeps an unanswered question open
 
-  bar.querySelector("#sp-undo").onclick = () => { document.querySelector(".sp-note")?.remove(); pins.pop(); redraw(); };
   bar.querySelector("#sp-submit").onclick = () => {
-    pins = pins.filter((p) => p.ok !== undefined);
-    const right = pins.filter((p) => p.ok).length;
-    const sub = { t: Date.now(), vw: innerWidth, score: `${right}/${pins.length}`, pins };
+    const done = pins.filter((p) => p.res), wrong = done.filter((p) => p.res === "missed" || p.res === "false").length;
+    // pins is the per-pin log (t = pinned, at = answered, ms since start), so a trainer can check the totals against it
+    const sub = { t: Date.now(), run: st.id, vw: innerWidth, score: `${found()}/${N}`, wrong, undos: st.undos || 0, zones: st.zones, ms: Date.now() - st.start, pins: done };
     localStorage.setItem(KEY, JSON.stringify([...JSON.parse(localStorage.getItem(KEY) || "[]"), sub])); // local copy
     const day = location.pathname.match(/day-\d+/)?.[0] || "day-XX";
     // GitHub's "new file" page, pre-filled. No write access? GitHub writes it to their fork and offers "Create pull request".
@@ -113,7 +143,7 @@
     const url = `https://github.com/${REPO}/new/main/${day}/slop-check/submissions?filename=${id}.json&value=${encodeURIComponent(JSON.stringify(sub, null, 1))}`;
     window.open(url, "_blank"); // inside the click, so popup blockers allow it
     document.body.classList.remove("sp-on");
-    const m = $(`<div id="sp-done"><div><b>${right} of ${pins.length} right</b>GitHub opened in a new tab. Press <b style="display:inline;font-size:inherit">Commit changes</b>, then <b style="display:inline;font-size:inherit">Create pull request</b>.<br><br><a id="sp-gh" href="${url}" target="_blank" rel="noopener">Didn't open? Click here</a></div></div>`);
+    const m = $(`<div id="sp-done"><div><b>Found ${found()} of ${N}</b>GitHub opened in a new tab. Press <b style="display:inline;font-size:inherit">Commit changes</b>, then <b style="display:inline;font-size:inherit">Create pull request</b>.<br><br><a id="sp-gh" href="${url}" target="_blank" rel="noopener">Didn't open? Click here</a></div></div>`);
     document.body.append(m); bar.remove(); m.onclick = (e) => { if (e.target === m) m.remove(); }; // braces: returning false from onclick cancels the link
   };
 

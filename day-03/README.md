@@ -1,6 +1,6 @@
 # Day 3: From brief to PRD and proposal
 
-Brain Thought, Description. The second of the 4Ds (listed on Day 2). Today's D: the AI only knows what you tell it. A developer adds what only they know (the client, their users, the decisions made on the call); a meat proxy just forwards the brief to the AI and the answer back.
+Brain Thought, Description. The second of the 4Ds (listed on Day 2). Today's D: the AI can't read your mind, so describe three things. Product: what you want (output, format, audience, style). Process: how to get there (steps, data, method). Performance: how to act with you (short or detailed, challenge or follow). A one-line cafe prompt gets a generic page; the same request with all three parts gets the right one. The room then names the missing part in three short prompts. Closing line: AI is not a vending machine. Source: Anthropic Academy, AI Fluency: Framework and Foundations, "A closer look at Description".
 
 **Problem:** the client brief says "we need our own registration system". Asked to start, the agent builds a full app on guesses, and half of it is not what the client wanted.
 
@@ -20,7 +20,7 @@ Everyone works on Brief B from the brief pack: the registration system they buil
 | 2. Group client call (15 min): the room asks its questions, the trainer answers as Tanmia; everyone notes every answer | Answers recorded next to each question |
 | Stretch: write the one question you would ask in a second call | The question and why it matters |
 
-**Cycle 2: POC or no POC, and the user**
+**Cycle 2: POC or no POC, and choosing the stack**
 
 A proof of concept (POC) proves something can be built. It goes into a proposal only when the work is risky.
 
@@ -33,8 +33,8 @@ A proof of concept (POC) proves something can be built. It goes into a proposal 
 
 | Exercise | Done when |
 |---|---|
-| 1. Interview the 360 Space receptionist, the person who will use the registration system (first 15 min, whole room). Bring three questions about his last week: how he registers people now, where he writes it down, what goes wrong | Three answers, each next to the gap or feature it changes |
-| 2. Classify six client requests as POC or no POC, one line of reason each | Six decisions, compared with a partner |
+| 1. Classify six client requests as POC or no POC, one line of reason each | Six decisions, compared with a partner |
+| 2. On better-t-stack.dev, assemble a stack for the registration system and one for the portfolio; justify every choice in one line | Two stacks, each choice justified |
 | Stretch: Brief B hides one risky part. Find it and list what a 2-hour POC would prove | The POC's scope and its pass condition |
 
 **Cycle 3: PRD and proposal templates**
@@ -42,7 +42,7 @@ A proof of concept (POC) proves something can be built. It goes into a proposal 
 | Exercise | Done when |
 |---|---|
 | 1. Build your PRD template (problem, users, pages, features with acceptance criteria, data, out of scope, risks); let the agent interview you about your portfolio, one question at a time, before it fills anything in | `PRD.md` with at least 5 acceptance criteria a test could check |
-| 2. Build your proposal template (understanding, approach, scope, timeline, not included, POC if needed); write the proposal for the registration system using the call answers and the receptionist's answers; under Approach, assemble the stack on better-t-stack.dev and justify every choice in one line | `proposal.md` that answers every gap from Cycle 1, with a reason for every stack pick |
+| 2. Build your proposal template (understanding, approach, scope, timeline, not included, what we need from you, after launch, POC if needed); write the proposal for the registration system using the call answers | `proposal.md` that answers every gap from Cycle 1, gives every feature an ID and a check, and opens with the client's problem, not a feature (why, how, what) |
 | Stretch: ask the agent to read your proposal as a skeptical client and list three objections | Objections answered in the proposal |
 
 Pricing is taught in the online phase, where trainees price this same proposal.

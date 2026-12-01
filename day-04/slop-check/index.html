@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Narjis · Web design and development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Source Sans 3", system-ui, sans-serif; background: #f5efe4; color: #2a2620; line-height: 1.65; font-size: 17px; }
+    a { color: inherit; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 28px; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 76px; }
+    .logo { font-family: "Fraunces", serif; font-size: 22px; }
+    nav a { margin-left: 24px; text-decoration: none; color: #5a5247; }
+
+    .hero { padding: 110px 0 96px; }
+    .hero h1 { font-family: "Fraunces", serif; font-style: italic; font-weight: 400; font-size: 72px; line-height: 1.05; margin: 0 0 28px; max-width: 800px; }
+    .hero p { font-size: 20px; color: #4d463c; max-width: 600px; margin: 0; }
+
+    section { padding: 80px 0; border-top: 1px solid #e3d9c8; }
+        .num { display: block; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: #8a5a2b; margin-bottom: 8px; }
+    .kicker { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; color: #8a5a2b; margin-bottom: 10px; font-weight: 600; }
+    h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 38px; margin: 0; }
+    .lead { max-width: 620px; color: #4d463c; margin: 16px 0 40px; }
+
+    .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .work article h3 { font-family: "Fraunces", serif; font-weight: 600; font-size: 21px; margin: 14px 0 4px; }
+    .work article p { margin: 0; color: #5a5247; font-size: 16px; }
+    .thumb { aspect-ratio: 4 / 3; background: #e7dcc9; border-radius: 4px; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .steps h3 { font-size: 18px; margin: 0 0 6px; }
+    .steps p { margin: 0; color: #5a5247; font-size: 16px; }
+
+    .contact p { max-width: 560px; color: #4d463c; }
+    .mail { font-family: "Fraunces", serif; font-size: 28px; text-decoration-thickness: 1px; }
+    footer { padding: 32px 0; font-size: 14px; color: #6f6656; border-top: 1px solid #e3d9c8; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="logo">Studio Narjis</span>
+      <nav><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <span class="kicker">Design and development studio</span>
+        <h1>Websites with quiet confidence for people who do real work</h1>
+        <p>Two-person studio in Misrata. We design and build sites for clinics, law offices and family businesses. Our sites that load fast, read well and stay easy to update.</p>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <span class="num">01</span>
+        <h2>Recent projects</h2>
+        <p class="lead">Every site here was designed for the client's customers first.</p>
+        <div class="work">
+          <article><div class="thumb"></div><h3>Ben Ali Law Office</h3><p>Services, team and an enquiry form in Arabic and English.</p></article>
+          <article><div class="thumb"></div><h3>Shifa Dental</h3><p>Opening hours, prices and online appointment requests.</p></article>
+          <article><div class="thumb"></div><h3>Zeitouna Olive Oil</h3><p>A family brand's story and a list of shops that stock it.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <span class="num">02</span>
+        <h2>Our process</h2>
+        <p class="lead">Three steps, the same every time.</p>
+        <div class="steps">
+          <div><span class="kicker">Week one</span><h3>Listen</h3><p>One meeting to learn who your customers are and what they need to find.</p></div>
+          <div><span class="kicker">Week two</span><h3>Design</h3><p>A clickable draft you can try on your own phone before we write code.</p></div>
+          <div><span class="kicker">Weeks three to six</span><h3>Build</h3><p>The real site, tested on slow connections, with training for your team.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <span class="num">03</span>
+        <h2>Start a conversation</h2>
+        <p>Tell us about your business and what is not working today. We reply within a week.</p>
+        <a class="mail" href="mailto:studio@example.com">studio@example.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 Studio Narjis · Misrata</div></footer>
+</body>
+</html>
