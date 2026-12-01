@@ -1,0 +1,98 @@
+{
+ "t": 1796135239608,
+ "run": "69dp2j",
+ "vw": 1280,
+ "score": "5/5",
+ "wrong": 0,
+ "undos": 56,
+ "zones": {
+  "oversized-h1": "found",
+  "hero-eyebrow-chip": "found",
+  "cream-palette": "found",
+  "numbered-section-labels": "found",
+  "italic-serif-display": "found"
+ },
+ "ms": 664644,
+ "pins": [
+  {
+   "path": "main:2>div:1>div:1>h1:2",
+   "fx": 0.4395833396911621,
+   "fy": 0.2698412527546386,
+   "t": 39663,
+   "opts": [
+    "Headline is far too big",
+    "Glowing halo behind a button",
+    "Gradient text on the headline"
+   ],
+   "res": "found",
+   "label": "Headline is far too big",
+   "rule": "oversized-h1",
+   "ok": true,
+   "at": 41048
+  },
+  {
+   "path": "main:2>div:1>div:1>span:1",
+   "fx": 0.05473164380606958,
+   "fy": 0.30303025632449737,
+   "t": 51193,
+   "opts": [
+    "Big italic serif headline",
+    "Tiny uppercase label above the headline",
+    "Warm beige background"
+   ],
+   "res": "found",
+   "label": "Tiny uppercase label above the headline",
+   "rule": "hero-eyebrow-chip",
+   "ok": true,
+   "at": 59038
+  },
+  {
+   "path": "main:2>div:1>div:1>p:3",
+   "fx": 0.28944445292154947,
+   "fy": 0.31885505445075757,
+   "t": 61163,
+   "opts": [
+    "Tiny uppercase label above the headline",
+    "Warm beige background",
+    "Emoji used as icons"
+   ],
+   "res": "found",
+   "label": "Warm beige background",
+   "rule": "cream-palette",
+   "ok": true,
+   "at": 66572
+  },
+  {
+   "path": "main:2>section:4>div:1>span:1",
+   "fx": 0.024011304823018737,
+   "fy": 0.567340185401965,
+   "t": 115301,
+   "opts": [
+    "Logos scrolling forever",
+    "Numbers 01, 02, 03 above each section",
+    "Tiny uppercase label above the headline"
+   ],
+   "res": "found",
+   "label": "Numbers 01, 02, 03 above each section",
+   "rule": "numbered-section-labels",
+   "ok": true,
+   "at": 117267
+  },
+  {
+   "path": "main:2>div:1>div:1>h1:2",
+   "fx": 0.6120833396911621,
+   "fy": 0.30070544987020276,
+   "t": 652645,
+   "opts": [
+    "Big italic serif headline",
+    "Numbers 01, 02, 03 above each section",
+    "Icon tile above each heading"
+   ],
+   "res": "found",
+   "label": "Big italic serif headline",
+   "rule": "italic-serif-display",
+   "ok": true,
+   "at": 661854
+  }
+ ]
+}
