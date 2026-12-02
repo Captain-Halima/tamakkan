@@ -1,0 +1,88 @@
+{
+ "t": 1796221482286,
+ "run": "qhtdsi",
+ "vw": 1280,
+ "score": "4/4",
+ "wrong": 0,
+ "undos": 0,
+ "hints": {
+  "nested-cards": 1,
+  "gpt-thin-border-wide-shadow": 1,
+  "side-tab": 1,
+  "flat-type-hierarchy": 1
+ },
+ "easy": true,
+ "zones": {
+  "nested-cards": "found",
+  "gpt-thin-border-wide-shadow": "found",
+  "side-tab": "found",
+  "flat-type-hierarchy": "found"
+ },
+ "ms": 127634,
+ "pins": [
+  {
+   "path": "main:2>section:2>div:2>article:3",
+   "fx": 0.01079136690647482,
+   "fy": 0.03172737955346651,
+   "t": 77789,
+   "opts": [
+    "Headings barely bigger than the text",
+    "Hairline border plus a wide soft shadow",
+    "Cards inside a card"
+   ],
+   "res": "found",
+   "label": "Cards inside a card",
+   "rule": "nested-cards",
+   "ok": true,
+   "at": 85335
+  },
+  {
+   "path": "main:2>section:4>form:2>label:3",
+   "fx": 0.29024943310657597,
+   "fy": 0.02660472972972973,
+   "t": 98138,
+   "opts": [
+    "Hairline border plus a wide soft shadow",
+    "Purple to blue background",
+    "Gradient text on the headline"
+   ],
+   "res": "found",
+   "label": "Hairline border plus a wide soft shadow",
+   "rule": "gpt-thin-border-wide-shadow",
+   "ok": true,
+   "at": 101333
+  },
+  {
+   "path": "main:2>section:3>div:3>p:1",
+   "fx": 0.5392038600723763,
+   "fy": 0.5563218390804597,
+   "t": 114787,
+   "opts": [
+    "Thick blue left border on a rounded box",
+    "Logos scrolling forever",
+    "Glowing halo behind a button"
+   ],
+   "res": "found",
+   "label": "Thick blue left border on a rounded box",
+   "rule": "side-tab",
+   "ok": true,
+   "at": 116287
+  },
+  {
+   "path": "main:2>div:1>h1:1",
+   "fx": 0.6383219954648526,
+   "fy": 0.9325044404973357,
+   "t": 120153,
+   "opts": [
+    "Emoji used as icons",
+    "Headings barely bigger than the text",
+    "Logos scrolling forever"
+   ],
+   "res": "found",
+   "label": "Headings barely bigger than the text",
+   "rule": "flat-type-hierarchy",
+   "ok": true,
+   "at": 122232
+  }
+ ]
+}
