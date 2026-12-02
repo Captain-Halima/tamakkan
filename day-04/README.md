@@ -35,7 +35,7 @@ Trainees continue on the portfolio they built on Day 3, now carrying their token
 | Exercise | Done when |
 |---|---|
 | 1. Link every page with mock data from `projects.json`; add a Cal.com booking embed to the contact page (free plan) | A visitor can reach every page and book a test call |
-| 2. "Latest work" from the public GitHub API with a plain fetch: loading, empty and error states drawn | Your real repos show; turning off the network shows the error state |
+| 2. Load projects.json with a plain fetch: loading, empty and error states drawn | Slow 4G shows the skeleton; turning off the network shows the error state |
 | Stretch: a partner does three tasks on your prototype; note where they hesitate | Three notes, one fix made |
 
 **AI in the workflow:** the agent assembles from existing parts; the trainee checks the structure through the accessibility tree and every part with the keyboard.

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rania Gheriani · Front-end Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Work Sans", system-ui, sans-serif; background: #f4f6f8; color: #1f2933; line-height: 1.6; font-size: 17px; }
+    a { color: #1d4ed8; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 600; }
+    nav { display: flex; gap: 24px; }
+    nav a { color: #3e4c59; text-decoration: none; }
+
+    h1 { font-size: 22px; font-weight: 600; margin: 0 0 24px; }
+    h2 { font-size: 20px; font-weight: 600; margin: 0 0 24px; }
+    h3 { font-size: 18px; font-weight: 600; margin: 0 0 24px; }
+    p { margin: 0 0 24px; }
+
+    .panel { background: #fff; border: 1px solid #e4e7eb; border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 24px 48px -12px rgba(15,23,42,0.18); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .item { background: #fff; border: 1px solid #e4e7eb; border-radius: 12px; padding: 24px; box-shadow: 0 24px 48px -12px rgba(15,23,42,0.18); }
+    .item p:last-child, .panel p:last-child { margin-bottom: 0; }
+    .note { border: 1px solid #e4e7eb; border-left: 4px solid #2563eb; border-radius: 12px; padding: 24px; background: #f8fafc; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; }
+    .tags li { font-size: 14px; background: #eef2f7; padding: 4px 10px; border-radius: 6px; }
+    label { display: grid; gap: 6px; margin-bottom: 16px; font-size: 15px; }
+    input, textarea { font: inherit; padding: 10px 12px; border: 1px solid #cbd2d9; border-radius: 8px; }
+    button { font: inherit; font-weight: 600; padding: 12px 20px; border: 0; border-radius: 8px; background: #1f2933; color: #fff; }
+    footer { font-size: 14px; color: #52606d; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="logo">Rania Gheriani</span>
+      <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="panel">
+      <h1>Front-end developer who cares about the details</h1>
+      <p>I build accessible, bilingual interfaces for organisations in Libya. Based in Zawiya, working remotely.</p>
+    </div>
+
+    <section id="work" class="panel">
+      <h2>Selected work</h2>
+      <div class="grid">
+        <article class="item">
+          <h3>Charity donation page</h3>
+          <p>A donation flow in Arabic and English with clear amounts and a receipt by email.</p>
+          <ul class="tags"><li>React</li><li>RTL</li></ul>
+        </article>
+        <article class="item">
+          <h3>University timetable</h3>
+          <p>Students filter by department and year and see their week on one screen.</p>
+          <ul class="tags"><li>Next.js</li><li>JSON</li></ul>
+        </article>
+        <article class="item">
+          <h3>Bakery order form</h3>
+          <p>Customers order cakes two days ahead. The owner gets the list each morning.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="panel">
+      <h2>About me</h2>
+      <p>I started with WordPress themes in 2022 and moved to React a year later. Most of my clients need Arabic first, so right-to-left layout is part of every project.</p>
+      <div class="note">
+        <p>Currently taking one new project for January 2027.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="panel">
+      <h2>Contact</h2>
+      <form>
+        <label>Name <input name="name" autocomplete="name" /></label>
+        <label>Email <input name="email" type="email" autocomplete="email" /></label>
+        <label>Message <textarea name="message" rows="4"></textarea></label>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 Rania Gheriani · Zawiya</div></footer>
+<script src="zones.js"></script>
+<script src="pins.js"></script>
+</body>
+</html>
