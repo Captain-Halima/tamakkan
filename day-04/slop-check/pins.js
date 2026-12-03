@@ -8,7 +8,7 @@
   const ZONES = window.SLOP_ZONES || [], DECOYS = window.SLOP_DECOYS || [];
   const isTrainer = new URLSearchParams(location.search).has("trainer");
   const css = `
-  #sp-bar{position:fixed;z-index:99999;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;
+  #sp-bar{position:fixed;z-index:100000;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;
     background:#111;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 12px 10px 18px;border-radius:999px;box-shadow:0 8px 30px #0006}
   #sp-bar button{font:inherit;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
   #sp-submit{background:#ffd166;color:#111} #sp-undo{background:#333;color:#fff} #sp-bar button[disabled]{opacity:.35;cursor:default}
@@ -95,6 +95,7 @@
     const note = $(`<div class="sp-note" style="left:${Math.min(pt.x + 14, innerWidth - 290)}px;top:${pt.y + 10}px"><p>What is wrong here?</p>
       ${pin.opts.map((o) => `<button class="opt">${o}</button>`).join("")}<button class="opt fine">Looks fine</button></div>`);
     document.body.append(note);
+    note.style.top = Math.max(scrollY + 8, Math.min(pt.y + 10, scrollY + innerHeight - note.offsetHeight - bar.offsetHeight - 30)) + "px";
     note.onclick = (ev) => { const b = ev.target.closest("button.opt"); if (!b || pin.res) return;
       const pick = b.textContent, fine = b.classList.contains("fine");
       const named = live.find((z) => z.label === pick), asked = live.find((z) => pin.opts.includes(z.label)) || live[0];

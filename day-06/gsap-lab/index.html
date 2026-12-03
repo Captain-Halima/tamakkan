@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSAP Lab</title>
+  <link rel="stylesheet" href="lab.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="lab.js" defer></script>
+</head>
+<body>
+  <main class="lab">
+    <section class="side" aria-label="Chapter">
+      <header class="top">
+        <span class="brand">GSAP Lab</span>
+        <nav class="chapters" id="nav" aria-label="Chapters"></nav>
+      </header>
+      <h1 id="title"></h1>
+      <p class="idea" id="idea"></p>
+      <div class="controls" id="controls"></div>
+      <div class="codehead">
+        <span>The code running on the right</span>
+        <button type="button" class="replay" id="replay">Replay <kbd>R</kbd></button>
+      </div>
+      <pre class="code" id="code"><code></code></pre>
+      <p class="note" id="note"></p>
+      <p class="keys"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> chapters &middot; <kbd>R</kbd> replay</p>
+    </section>
+    <section class="preview" id="preview" aria-label="Live preview"></section>
+  </main>
+</body>
+</html>

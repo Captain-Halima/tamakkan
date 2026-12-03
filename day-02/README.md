@@ -27,7 +27,7 @@ I do covers subagents: what they are, what each one costs in context and tokens,
 |---|---|
 | 1. Review your Day 1 hero with your stack: your instruction file, your skill and the lint hook. Ask for one report of what is wrong and why | A report with at least five findings, each with a reason |
 | 2. Rebuild the hero with your stack and the report, and put it beside the Day 1 version | Both versions committed; three differences named in the pull request |
-| Stretch: a "new case study" skill that reads a repo and drafts a case study in markdown (pointed at the content schema on Day 5) | A draft from one of your own repos |
+| Stretch: a "new project page" skill that reads a repo and drafts its project page data (pointed at the content schema on Day 5) | A draft from one of your own repos |
 
 **Cycle 3: Fence your agent**
 
