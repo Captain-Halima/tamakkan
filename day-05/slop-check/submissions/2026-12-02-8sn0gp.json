@@ -1,0 +1,83 @@
+{
+ "t": 1796221469236,
+ "run": "n3zsv1",
+ "vw": 1536,
+ "score": "4/4",
+ "wrong": 0,
+ "undos": 4,
+ "hints": {},
+ "easy": true,
+ "zones": {
+  "nested-cards": "found",
+  "side-tab": "found",
+  "flat-type-hierarchy": "found",
+  "gpt-thin-border-wide-shadow": "found"
+ },
+ "ms": 92815,
+ "pins": [
+  {
+   "path": "main:2>section:2>div:2>article:1",
+   "fx": 0.9017527650983146,
+   "fy": 0.06777108277996287,
+   "t": 14090,
+   "opts": [
+    "Headings barely bigger than the text",
+    "Warm beige background",
+    "Cards inside a card"
+   ],
+   "res": "found",
+   "label": "Cards inside a card",
+   "rule": "nested-cards",
+   "ok": true,
+   "at": 16235
+  },
+  {
+   "path": "main:2>section:3>div:3",
+   "fx": 0.005439695897737618,
+   "fy": 0.565104064738589,
+   "t": 43324,
+   "opts": [
+    "Thick blue left border on a rounded box",
+    "Headings barely bigger than the text",
+    "Glowing halo behind a button"
+   ],
+   "res": "found",
+   "label": "Thick blue left border on a rounded box",
+   "rule": "side-tab",
+   "ok": true,
+   "at": 44690
+  },
+  {
+   "path": "main:2>div:1>h1:1",
+   "fx": 0.4258839272386808,
+   "fy": 0.6249999864534901,
+   "t": 70640,
+   "opts": [
+    "Emoji used as icons",
+    "Headings barely bigger than the text",
+    "Logos scrolling forever"
+   ],
+   "res": "found",
+   "label": "Headings barely bigger than the text",
+   "rule": "flat-type-hierarchy",
+   "ok": true,
+   "at": 72857
+  },
+  {
+   "path": "main:2>section:4",
+   "fx": 0.6197424958192228,
+   "fy": 0.9845114960551667,
+   "t": 89216,
+   "opts": [
+    "Cards inside a card",
+    "Glowing halo behind a button",
+    "Hairline border plus a wide soft shadow"
+   ],
+   "res": "found",
+   "label": "Hairline border plus a wide soft shadow",
+   "rule": "gpt-thin-border-wide-shadow",
+   "ok": true,
+   "at": 91427
+  }
+ ]
+}
