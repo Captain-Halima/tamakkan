@@ -1,0 +1,66 @@
+{
+ "t": 1796221870543,
+ "run": "en01qu",
+ "vw": 1528,
+ "score": "3/4",
+ "wrong": 0,
+ "undos": 12,
+ "hints": {},
+ "easy": true,
+ "zones": {
+  "side-tab": "found",
+  "nested-cards": "found",
+  "flat-type-hierarchy": "found"
+ },
+ "ms": 166206,
+ "pins": [
+  {
+   "path": "main:2>section:3>div:3",
+   "fx": 0.005439695897737618,
+   "fy": 0.34895835920340385,
+   "t": 23127,
+   "opts": [
+    "Numbers 01, 02, 03 above each section",
+    "Headings barely bigger than the text",
+    "Thick blue left border on a rounded box"
+   ],
+   "res": "found",
+   "label": "Thick blue left border on a rounded box",
+   "rule": "side-tab",
+   "ok": true,
+   "at": 24865
+  },
+  {
+   "path": "main:2>section:2>div:2>article:1",
+   "fx": 0.07838197858146068,
+   "fy": 0.02635542108109667,
+   "t": 44314,
+   "opts": [
+    "Cards inside a card",
+    "Hairline border plus a wide soft shadow",
+    "Glowing halo behind a button"
+   ],
+   "res": "found",
+   "label": "Cards inside a card",
+   "rule": "nested-cards",
+   "ok": true,
+   "at": 45967
+  },
+  {
+   "path": "main:2>div:1>h1:1",
+   "fx": 0.028105153112882805,
+   "fy": 0.5965908961601497,
+   "t": 116942,
+   "opts": [
+    "Headings barely bigger than the text",
+    "Warm beige background",
+    "Gradient text on the headline"
+   ],
+   "res": "found",
+   "label": "Headings barely bigger than the text",
+   "rule": "flat-type-hierarchy",
+   "ok": true,
+   "at": 118977
+  }
+ ]
+}
